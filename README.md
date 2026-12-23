@@ -2,7 +2,7 @@
 
 Inventario de componentes pixel art + motor determinista para ensamblar animaciones en bucle (fondo de pantalla, hero web, ambientación) y renderizarlas a MP4 multi-resolución. Cada escena se declara en un `scene.json`: capas, componentes, parámetros, frames y salidas. El render es por código (NumPy + Pillow) y la codificación con FFmpeg.
 
-Escena incluida: **`noche-luna`** — bucle perfecto de 4.8 s (48 frames a 10 fps), 540×648 nativo con salidas ×2 y ×4.
+Escena incluida: **`noche-luna`** — bucle perfecto de 4.8 s (48 frames a 10 fps), 540×648 nativo con salidas ×2, ×4 y ×7 (3780×4536, ~4K en 5:6).
 
 ```
 components/   inventario reutilizable (cada uno con manifest.json + preview.png)
@@ -54,7 +54,7 @@ Salida en `out/<escena>/`:
 
 ## Escena `noche-luna`
 
-`scenes/noche-luna/scene.json`: lienzo 540×960, `crop_top` 312 → 540×648, 48 frames, T=4.8 s, 10 fps. Salidas: `540x648@10`, `1080x1296@30`, `2160x2592@30`.
+`scenes/noche-luna/scene.json`: lienzo 540×960, `crop_top` 312 → 540×648, 48 frames, T=4.8 s, 10 fps. Salidas: `540x648@10`, `1080x1296@30`, `2160x2592@30`, `3780x4536@30` (×7).
 
 Orden de capas:
 

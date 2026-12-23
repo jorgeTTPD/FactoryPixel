@@ -9,7 +9,7 @@ on:
         required: true
       sizes:
         description: 'Comma-separated WxH outputs'
-        default: '540x648,1080x1296,2160x2592'
+        default: '540x648,1080x1296,2160x2592,3780x4536'
         required: false
       frames_only:
         description: 'Only render PNG frames (no MP4, sheets or report)'
