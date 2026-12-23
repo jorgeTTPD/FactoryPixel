@@ -1,0 +1,21 @@
+{
+  "id": "characters/person-cap",
+  "type": "sprite.strip",
+  "title": "Persona con gorra (48 frames)",
+  "license": "CC0",
+  "author": "FactoryPixel",
+  "preview": "preview.png",
+  "params": {
+    "file": "sprites.npz",
+    "key": "person",
+    "box": [
+      222,
+      698,
+      324,
+      960
+    ],
+    "mods": [
+      "beard"
+    ]
+  }
+}

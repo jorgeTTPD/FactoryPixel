@@ -1,0 +1,52 @@
+{
+  "name": "noche-luna",
+  "title": "Noche con luna",
+  "canvas": [
+    540,
+    960
+  ],
+  "crop_top": 312,
+  "frames": 48,
+  "T": 4.8,
+  "fps": 10,
+  "outputs": [
+    {
+      "size": "540x648",
+      "fps": 10
+    },
+    {
+      "size": "1080x1296",
+      "fps": 30
+    },
+    {
+      "size": "2160x2592",
+      "fps": 30
+    }
+  ],
+  "layers": [
+    {
+      "component": "skies/night-gradient"
+    },
+    {
+      "component": "fx/moon-halo"
+    },
+    {
+      "component": "celestial/stars-night"
+    },
+    {
+      "component": "clouds/night-clouds"
+    },
+    {
+      "component": "celestial/moon-night"
+    },
+    {
+      "component": "clouds/moon-wisps"
+    },
+    {
+      "component": "characters/person-cap"
+    },
+    {
+      "component": "flora/grass-wind"
+    }
+  ]
+}

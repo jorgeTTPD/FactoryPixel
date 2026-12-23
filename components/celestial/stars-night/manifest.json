@@ -1,0 +1,48 @@
+{
+  "id": "celestial/stars-night",
+  "type": "celestial.stars",
+  "title": "Estrellas parpadeantes",
+  "license": "CC0",
+  "author": "FactoryPixel",
+  "preview": "preview.png",
+  "params": {
+    "ref_file": "ref_stars.json",
+    "rng_seed": 20261222,
+    "target": 165,
+    "y_min_crop_offset": 2,
+    "extra_y_min_crop_offset": 6,
+    "extra_y_max": 742,
+    "avoid_moon": [
+      271,
+      777,
+      128
+    ],
+    "spacing": 7,
+    "size_probs": [
+      0.62,
+      0.92
+    ],
+    "param_seed": 77,
+    "ks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "lo_extra": [
+      0.55,
+      0.7,
+      0.8
+    ],
+    "lo_ref": [
+      0.8,
+      0.9
+    ],
+    "colors": [
+      "#5d79b4",
+      "#8ba5dc",
+      "#c4d8ff",
+      "#ffffff"
+    ]
+  }
+}

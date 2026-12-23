@@ -1,0 +1,13 @@
+{
+  "id": "flora/grass-wind",
+  "type": "mask.strip",
+  "title": "Hierba con viento (48 frames)",
+  "license": "CC0",
+  "author": "FactoryPixel",
+  "preview": "preview.png",
+  "params": {
+    "file": "sprites.npz",
+    "key": "grass",
+    "color": "#05070f"
+  }
+}

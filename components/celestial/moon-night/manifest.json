@@ -1,0 +1,95 @@
+{
+  "id": "celestial/moon-night",
+  "type": "celestial.moon",
+  "title": "Luna llena con crateres",
+  "license": "CC0",
+  "author": "FactoryPixel",
+  "preview": "preview.png",
+  "params": {
+    "cx": 271,
+    "cy": 777,
+    "r": 91,
+    "base": "#e9effc",
+    "bands": [
+      [
+        -9999,
+        -46,
+        "#fbfcff"
+      ],
+      [
+        -46,
+        -26,
+        "#f4f7ff"
+      ],
+      [
+        -26,
+        -10,
+        "#edf2fd"
+      ],
+      [
+        31,
+        49,
+        "#dde7f8"
+      ],
+      [
+        49,
+        67,
+        "#d3dff5"
+      ],
+      [
+        67,
+        9999,
+        "#c8d8f2"
+      ]
+    ],
+    "craters": [
+      [
+        -36,
+        -26,
+        13
+      ],
+      [
+        26,
+        -40,
+        8
+      ],
+      [
+        42,
+        8,
+        15
+      ],
+      [
+        -14,
+        30,
+        10
+      ],
+      [
+        -50,
+        14,
+        6
+      ],
+      [
+        6,
+        -54,
+        5
+      ],
+      [
+        52,
+        -16,
+        5
+      ],
+      [
+        -42,
+        48,
+        8
+      ],
+      [
+        20,
+        58,
+        6
+      ]
+    ],
+    "crater_fill": "#c4d2ee",
+    "crater_hi": "#cfdbf3"
+  }
+}
