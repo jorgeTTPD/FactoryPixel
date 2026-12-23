@@ -30,6 +30,16 @@ python tools/render_scene.py noche-luna --check-only
 
 # Regenerar preview.png de componentes y escenas
 python tools/make_previews.py
+
+# Convertir una imagen cualquiera a pixel art (opcional: paleta, quitar fondo, upscale de vista)
+python tools/pixelize.py foto.jpg -o out/pixel.png --height 160 --colors 16
+python tools/pixelize.py sprite.png -o out/sprite_px.png --remove-bg --palette "#05070f,#1b2c5e,#507db8,#e9effc"
+
+# Importar pixel art externo como componente (sprite, hoja de sprites, máscara o fondo)
+python tools/import_sprite.py hero.png --component characters/hero --pos 210,520 --key hero
+python tools/import_sprite.py sheet.png --component characters/hero --grid 4x3 --pos 180,500
+python tools/import_sprite.py frames/ --component flora/grass-2 --type mask --canvas 540,960
+python tools/import_sprite.py bg.png --component skies/sky-2 --type image
 ```
 
 Salida en `out/<escena>/`:
@@ -70,11 +80,13 @@ Orden de capas:
 | `characters/person-cap` | `sprite.strip` | `sprites.npz` (48×262×102 RGBA) + `box`; mods: `beard` |
 | `flora/grass-wind` | `mask.strip` | `sprites.npz`, máscara booleana por frame |
 
+Además, `tools/import_sprite.py` crea componentes de tipo `sprite.strip`, `mask.strip` o `image.file` directamente desde PNG/hojas de sprites, y `tools/pixelize.py` convierte fotos o ilustraciones a pixel art (reducción + paleta + alfa binario).
+
 Cada componente tiene `manifest.json` (`id`, `type`, `title`, `license`, `author`, `params`, `preview`) y `preview.png`. Los `params` del manifest se pueden sobrescribir en la capa de la escena.
 
 ### Renderers
 
-- `sky.bands` / `fx.rings` → fase **static**: se pintan una vez sobre base float y se redondean.
+- `sky.bands` / `fx.rings` / `image.file` → fase **static** por defecto: se pintan una vez sobre base float y se redondean (`image.file` acepta `phase`: `static`/`dynamic`/`overlay`).
 - `celestial.moon` / `celestial.stars` / `cloud.bank` → fase **dynamic**: se pintan por frame sobre float y se redondea antes de los overlays.
 - `sprite.strip` / `mask.strip` → fase **overlay**: se aplican sobre el frame uint8 final.
 

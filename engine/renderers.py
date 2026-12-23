@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 from .beard import apply_beards
 from .core import (
@@ -218,6 +219,37 @@ def build_mask_strip(params, comp_dir, ctx):
     return "overlay", fn
 
 
+def build_image_file(params, comp_dir, ctx):
+    W, H = ctx["W"], ctx["H"]
+    im = Image.open(Path(comp_dir) / params["file"]).convert("RGBA")
+    arr = np.asarray(im).astype(np.float32)
+    h, w = arr.shape[:2]
+    if "box" in params:
+        x0, y0, x1, y1 = [int(v) for v in params["box"]]
+        if x1 - x0 != w or y1 - y0 != h:
+            raise ValueError(
+                f"box size does not match image size: {params['box']} vs {w}x{h}"
+            )
+    else:
+        x0, y0 = int(params.get("x", 0)), int(params.get("y", 0))
+        x1, y1 = x0 + w, y0 + h
+    if x0 < 0 or y0 < 0 or x1 > W or y1 > H:
+        raise ValueError(f"image layer out of canvas bounds: {(x0, y0, x1, y1)}")
+    rgb = arr[..., :3]
+    a = arr[..., 3:4] / 255.0
+    phase = params.get("phase", "static")
+
+    def fn(img, i):
+        roi = img[y0:y1, x0:x1]
+        blend = roi.astype(np.float32) * (1 - a) + rgb * a
+        if img.dtype == np.uint8:
+            img[y0:y1, x0:x1] = np.clip(np.rint(blend), 0, 255).astype(np.uint8)
+        else:
+            img[y0:y1, x0:x1] = blend
+
+    return phase, fn
+
+
 RENDERERS = {
     "sky.bands": build_sky_bands,
     "fx.rings": build_rings,
@@ -226,4 +258,5 @@ RENDERERS = {
     "cloud.bank": build_cloud_bank,
     "sprite.strip": build_sprite_strip,
     "mask.strip": build_mask_strip,
+    "image.file": build_image_file,
 }
